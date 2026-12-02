@@ -1,0 +1,33 @@
+Task 2a/2b - stack + lui/andi/blt (FPGA delay)
+
+addr  machine   source
+000:  10000113  main: addi x2, x0, 256
+004:  05500493  addi x9, x0, 85
+008:  00100413  addi x8, x0, 1
+00c:  00040513  loop: addi x10, x8, 0
+010:  028000ef  jal x1, sumto
+014:  20a02023  sw x10, 512(x0)
+018:  0003d337  lui x6, 61
+01c:  fff30313  dly: addi x6, x6, -1
+020:  fe031ee3  bne x6, x0, dly
+024:  00140413  addi x8, x8, 1
+028:  00f47413  andi x8, x8, 15
+02c:  fe0410e3  bne x8, x0, loop
+030:  00100413  addi x8, x0, 1
+034:  fd9ff06f  jal x0, loop
+038:  ff410113  sumto: addi x2, x2, -12
+03c:  00112423  sw x1, 8(x2)
+040:  00812223  sw x8, 4(x2)
+044:  00912023  sw x9, 0(x2)
+048:  00000413  addi x8, x0, 0
+04c:  00100493  addi x9, x0, 1
+050:  00150393  addi x7, x10, 1
+054:  00940433  sloop: add x8, x8, x9
+058:  00148493  addi x9, x9, 1
+05c:  fe74cce3  blt x9, x7, sloop
+060:  00040513  addi x10, x8, 0
+064:  00012483  lw x9, 0(x2)
+068:  00412403  lw x8, 4(x2)
+06c:  00812083  lw x1, 8(x2)
+070:  00c10113  addi x2, x2, 12
+074:  00008067  jalr x0, 0(x1)

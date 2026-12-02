@@ -1,0 +1,36 @@
+Task 1 - Lab 10 FSM (FPGA delays)
+
+addr  machine   source
+000:  10000113  main: addi x2, x0, 256
+004:  20002023  sw x0, 512(x0)
+008:  30002503  wait: lw x10, 768(x0)
+00c:  fe050ee3  beq x10, x0, wait
+010:  20a02023  sw x10, 512(x0)
+014:  008000ef  jal x1, countdown
+018:  ff1ff06f  jal x0, wait
+01c:  ff810113  countdown: addi x2, x2, -8
+020:  00112223  sw x1, 4(x2)
+024:  00812023  sw x8, 0(x2)
+028:  00050413  addi x8, x10, 0
+02c:  02c000ef  cd_loop: jal x1, delay
+030:  00051a63  bne x10, x0, cd_reset
+034:  fff40413  addi x8, x8, -1
+038:  20802023  sw x8, 512(x0)
+03c:  fe0418e3  bne x8, x0, cd_loop
+040:  0080006f  jal x0, cd_done
+044:  20002023  cd_reset: sw x0, 512(x0)
+048:  00012403  cd_done: lw x8, 0(x2)
+04c:  00412083  lw x1, 4(x2)
+050:  00810113  addi x2, x2, 8
+054:  00008067  jalr x0, 0(x1)
+058:  03100313  delay: addi x6, x0, 49
+05c:  00a00393  addi x7, x0, 10
+060:  00731333  sll x6, x6, x7
+064:  30102383  dl_loop: lw x7, 769(x0)
+068:  00039a63  bne x7, x0, dl_pressed
+06c:  fff30313  addi x6, x6, -1
+070:  fe031ae3  bne x6, x0, dl_loop
+074:  00000513  addi x10, x0, 0
+078:  00008067  jalr x0, 0(x1)
+07c:  00100513  dl_pressed: addi x10, x0, 1
+080:  00008067  jalr x0, 0(x1)
